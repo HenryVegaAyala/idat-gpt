@@ -5,22 +5,20 @@ from openai import OpenAI
 load_dotenv()
 
 # Creamos variables constantes
-MODELO = "gpt-6.1-terra"
-PREGUNTA = "¿Tienen azúcar?"
-TONOS = ["formal", "amigable", "breve"]
+MODELOS = ["gpt-6.1-terra", "gpt-6.1-sol"]
+PREGUNTA = "¿Que es un token en 2 lineas?"
 
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 
 def main():
-    for estilo in TONOS:
+    for modelo in MODELOS:
         response = client.responses.create(
-            model=MODELO,
-            instructions=f"Eres una bodega, Tono {estilo}.",
+            model=modelo,
             input=PREGUNTA
         )
 
-        print(f"Tono {estilo}: {response.output_text}")
+        print(f"Modelo {modelo}: {response.output_text}")
 
 
 if __name__ == "__main__":
